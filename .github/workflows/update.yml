@@ -33,3 +33,11 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add wind.json
           git diff --cached --quiet || (git commit -m 'Paivita tuulivoima' && git push)
+
+          - name: Hae porssisahkon hinnat
+          
+        run: python fetch_prices.py
+        -name: Tallenna hinnat
+        run: |
+        git add wind.json 
+        git prices.json
