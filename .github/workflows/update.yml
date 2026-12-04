@@ -2,6 +2,7 @@ name: Paivita tuulivoimatiedot
 
 on:
   schedule:
+    # Paivitys 30 minuutin valein
     - cron: '7,37 * * * *'
 
   workflow_dispatch:
@@ -27,17 +28,12 @@ jobs:
           FINGRID_API_KEY: ${{ secrets.FINGRID_API_KEY }}
         run: python fetch_wind.py
 
+      - name: Hae porssisahkon hinnat
+        run: python fetch_prices.py
+
       - name: Tallenna paivitetty data
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add wind.json
-          git diff --cached --quiet || (git commit -m 'Paivita tuulivoima' && git push)
-
-          - name: Hae porssisahkon hinnat
-          
-        run: python fetch_prices.py
-        -name: Tallenna hinnat
-        run: |
-        git add wind.json 
-        git prices.json
+          git add wind.json prices.json
+          git diff --cached --quiet || (git commit -m 'Paivita tuuli ja sahkon hinnat' && git push)
