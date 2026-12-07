@@ -32,6 +32,6 @@ draw('wind72',[{points:actual.filter(p=>p.x>=now-24*3600000),color:'#79bfff'},{p
 const range=p=>day(p.x)===today||day(p.x)===tomorrow;draw('combined',[{points:actual.filter(range),color:'#79bfff'},{points:forecast.filter(range),color:'#7fe5c5'},{points:prices.filter(range),color:'#f4be6a',axis:'right'}],{stepHours: 6,
   fixedLeftMax: 8000,
   fixedRightMin: 0,
-  fixedRightMax: 100});document.getElementById('updated').textContent=timeFmt.format(new Date());}
+  fixedRightMax: 60});document.getElementById('updated').textContent=timeFmt.format(new Date());}
 load();setInterval(load,300000);
 </script></body></html>
